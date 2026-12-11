@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-220415-8A5F-AlphaUnpredictableAverageExistence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Akhmet and Tilessov ask whether every alpha unpredictable function has an average. The remark leaves the convention unspecified. For each of the two ordinary Cesàro conventions, ask whether the displayed limit exists as a finite real number for every alpha unpredictable function $f:\\mathbb R\\to\\mathbb R$.\n\n- The one-sided average is $\\displaystyle\\lim_{T\\to+\\infty}\\frac{1}{T}\\int_0^T f(t)\\,dt$.\n- The symmetric average is $\\displaystyle\\lim_{T\\to+\\infty}\\frac{1}{2T}\\int_{-T}^T f(t)\\,dt$.\n\nThe formal target asserts that at least one of these two universal statements holds.",
+          "title": "Does every alpha unpredictable function have an average?",
+          "value": "The question asks whether recurrence on bounded intervals together with separation along the same shifts forces convergence of ordinary time averages."
+        },
+        "zh": {
+          "statement": "Akhmet 和 Tilessov 问，每个 Alpha 不可预测函数是否都有平均值。原文未指定平均口径。对下面两种普通 Cesàro 口径，分别问相应极限是否对每个 Alpha 不可预测函数 $f:\\mathbb R\\to\\mathbb R$ 都存在且为有限实数。\n\n- 单侧平均 $\\displaystyle\\lim_{T\\to+\\infty}\\frac{1}{T}\\int_0^T f(t)\\,dt$。\n- 对称平均 $\\displaystyle\\lim_{T\\to+\\infty}\\frac{1}{2T}\\int_{-T}^T f(t)\\,dt$。\n\n形式化目标断言上述两个全称命题至少有一个成立。",
+          "title": "每个 Alpha 不可预测函数都有平均值吗？",
+          "value": "本题考察有界区间上的返回与沿同一返回序列的分离，是否足以保证普通时间平均收敛。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marat Akhmet",
+          "Nurlan Tilessov"
+        ],
+        "locator": "Section Three, Remark One, page seven. Definitions One and Two are on page two.",
+        "path": "README.md",
+        "prior_credit": "Marat Akhmet and Nurlan Tilessov posed the average existence question in the published journal article.",
+        "revision": "b1935cf1819956d36067c824ec89d3afc8f4d840",
+        "sha256": "df9ba5806590d55c771399cc8e7d435c14453d073df868affb2be1332b8bcbb4"
+      },
+      "state": "preparing",
+      "target_digest": "06de7bac6fd359bc8379f8a4e561b0b562a339ed38b6a2b7614f782d9f5947a2"
+    }
+  }
 }
