@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "An alpha unpredictable function $f:\\mathbb R\\to\\mathbb R$ is bounded and uniformly continuous.",
+      "id": "bounded-uniformly-continuous-real-function",
+      "lean_fragment": "def alphaAveragePoissonReturn (f : ℝ → ℝ) (q : ℕ → ℝ) : Prop :=\n  UniformContinuous f ∧\n  (∃ M : ℝ, ∀ t : ℝ, |f t| ≤ M) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There are two strictly increasing real sequences $(q_n)$ and $(s_n)$ tending to $+\\infty$, and constants $\\varepsilon_0>0$ and $\\delta>0$.",
+      "id": "increasing-unbounded-witness-sequences",
+      "lean_fragment": "def alphaAveragePoissonReturn (f : ℝ → ℝ) (q : ℕ → ℝ) : Prop :=\n  UniformContinuous f ∧\n  (∃ M : ℝ, ∀ t : ℝ, |f t| ≤ M) ∧\n  StrictMono q ∧ Tendsto q atTop atTop ∧\n  ∀ (a b ε : ℝ), a ≤ b → 0 < ε →\n    ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n      ∀ t : ℝ, t ∈ Set.Icc a b → |f (t + q n) - f t| < ε\n\ndef alphaAverageIsAlphaUnpredictable (f : ℝ → ℝ) : Prop :=\n  ∃ q : ℕ → ℝ, alphaAveragePoissonReturn f q ∧\n    ∃ (s : ℕ → ℝ) (ε₀ δ : ℝ),\n      StrictMono s ∧ Tendsto s atTop atTop ∧ 0 < ε₀ ∧ 0 < δ ∧\n      ∀ n : ℕ, ∀ t : ℝ, t ∈ Set.Icc (s n) (s n + δ) →\n        ε₀ < |f (t + q n) - f t|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The functions $t\\mapsto f(t+q_n)$ converge uniformly to $f$ on every bounded interval.",
+      "id": "uniform-return-on-bounded-intervals",
+      "lean_fragment": "def alphaAveragePoissonReturn (f : ℝ → ℝ) (q : ℕ → ℝ) : Prop :=\n  UniformContinuous f ∧\n  (∃ M : ℝ, ∀ t : ℝ, |f t| ≤ M) ∧\n  StrictMono q ∧ Tendsto q atTop atTop ∧\n  ∀ (a b ε : ℝ), a ≤ b → 0 < ε →\n    ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n      ∀ t : ℝ, t ∈ Set.Icc a b → |f (t + q n) - f t| < ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For that same return sequence $(q_n)$, the displayed condition in Definition Two requires\n$$\n|f(t+q_n)-f(t)|>\\varepsilon_0\n\\qquad\\text{for every } n\\in\\mathbb N \\text{ and } t\\in[s_n,s_n+\\delta].\n$$",
+      "id": "same-shift-strict-separation",
+      "lean_fragment": "def alphaAverageIsAlphaUnpredictable (f : ℝ → ℝ) : Prop :=\n  ∃ q : ℕ → ℝ, alphaAveragePoissonReturn f q ∧\n    ∃ (s : ℕ → ℝ) (ε₀ δ : ℝ),\n      StrictMono s ∧ Tendsto s atTop atTop ∧ 0 < ε₀ ∧ 0 < δ ∧\n      ∀ n : ℕ, ∀ t : ℝ, t ∈ Set.Icc (s n) (s n + δ) →\n        ε₀ < |f (t + q n) - f t|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- The one-sided average is $\\displaystyle\\lim_{T\\to+\\infty}\\frac{1}{T}\\int_0^T f(t)\\,dt$.",
+      "id": "one-sided-ordinary-average",
+      "lean_fragment": "(∀ f : ℝ → ℝ, alphaAverageIsAlphaUnpredictable f →\n    ∃ m : ℝ, Tendsto\n      (fun T : ℝ => (∫ t in (0 : ℝ)..T, f t) / T) atTop (nhds m)) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- The symmetric average is $\\displaystyle\\lim_{T\\to+\\infty}\\frac{1}{2T}\\int_{-T}^T f(t)\\,dt$.",
+      "id": "symmetric-ordinary-average",
+      "lean_fragment": "(∀ f : ℝ → ℝ, alphaAverageIsAlphaUnpredictable f →\n    ∃ m : ℝ, Tendsto\n      (fun T : ℝ => (∫ t in -T..T, f t) / (2 * T)) atTop (nhds m))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The formal target asserts that at least one of these two universal statements holds.",
+      "id": "disjunction-of-universal-average-claims",
+      "lean_fragment": "def wishpool_target : Prop :=\n  (∀ f : ℝ → ℝ, alphaAverageIsAlphaUnpredictable f →\n    ∃ m : ℝ, Tendsto\n      (fun T : ℝ => (∫ t in (0 : ℝ)..T, f t) / T) atTop (nhds m)) ∨\n  (∀ f : ℝ → ℝ, alphaAverageIsAlphaUnpredictable f →\n    ∃ m : ℝ, Tendsto\n      (fun T : ℝ => (∫ t in -T..T, f t) / (2 * T)) atTop (nhds m))\n\ndef wishpool_target_prop : Prop := wishpool_target",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b1935cf1819956d36067c824ec89d3afc8f4d840",
+  "reading": {
+    "en": {
+      "contribution": "The formalization records both ordinary Cesàro conventions and asks whether at least one yields a finite limit for every alpha unpredictable real function.",
+      "credit": "Marat Akhmet and Nurlan Tilessov posed the question in the journal article. Trureturing later formalized a single counterexample that rules out universal existence for both ordinary conventions.",
+      "motivation": "The question asks whether local uniform returns and persistent separation along the same shifts suffice to make ordinary time averages converge.",
+      "statement": "Akhmet and Tilessov ask whether every alpha unpredictable function has an average. The remark leaves the convention unspecified. For each of the two ordinary Cesàro conventions, ask whether the displayed limit exists as a finite real number for every alpha unpredictable function $f:\\mathbb R\\to\\mathbb R$.\n\n- The one-sided average is $\\displaystyle\\lim_{T\\to+\\infty}\\frac{1}{T}\\int_0^T f(t)\\,dt$.\n- The symmetric average is $\\displaystyle\\lim_{T\\to+\\infty}\\frac{1}{2T}\\int_{-T}^T f(t)\\,dt$.\n\nThe formal target asserts that at least one of these two universal statements holds.",
+      "title": "Does every alpha unpredictable function have an average?"
+    },
+    "zh": {
+      "contribution": "形式化给出单侧和对称两种普通时间平均口径，并询问是否至少有一种口径对所有 Alpha 不可预测实函数都给出有限的极限。",
+      "credit": "Marat Akhmet 和 Nurlan Tilessov 在期刊论文中提出此问。Trureturing 随后将一个共同反例形式化，排除了这两种口径各自的普遍存在性。",
+      "motivation": "本题考察有界区间上的一致返回与沿同一序列的持续分离，能否保证普通时间平均收敛。",
+      "statement": "Akhmet 和 Tilessov 问，每个 Alpha 不可预测函数是否都有平均值。原文未指定平均口径。对下面两种普通 Cesàro 口径，分别问相应极限是否对每个 Alpha 不可预测函数 $f:\\mathbb R\\to\\mathbb R$ 都存在且为有限实数。\n\n- 单侧平均 $\\displaystyle\\lim_{T\\to+\\infty}\\frac{1}{T}\\int_0^T f(t)\\,dt$。\n- 对称平均 $\\displaystyle\\lim_{T\\to+\\infty}\\frac{1}{2T}\\int_{-T}^T f(t)\\,dt$。\n\n形式化目标断言上述两个全称命题至少有一个成立。",
+      "title": "每个 Alpha 不可预测函数都有平均值吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-220415-8A5F-AlphaUnpredictableAverageExistence",
+  "review_scope": {
+    "boundary_cases": "Closed interval endpoints are included in the separation condition. Singleton windows are allowed for return. The value of the quotient at zero is immaterial to the limit at positive infinity.",
+    "correspondence": {
+      "conclusion": "At least one of the two stated ordinary Cesàro limits is asserted to exist as a finite real number for every function in the defined class.",
+      "correspondence": "The closed-interval epsilon condition expresses uniform return on bounded intervals. The separation window follows the displayed condition in Definition Two.",
+      "definitions": "Definitions One and Two on journal page two give global boundedness and uniform continuity, local uniform return, and strict separation along the same shifts.",
+      "hypotheses": "Both strictly increasing real sequences tend to positive infinity. The fixed threshold and window length are positive and the separation holds at every index.",
+      "reviewer": "site-review-6F3iUyohFtAdZ3THe8DHNpQP9qbWZmUElTjhI50iuW0",
+      "scope": "The registration addresses forward and symmetric ordinary time averages. The open bounded primitive example in Section Two is a separate problem.",
+      "source_statement": "Remark One on journal page seven asks whether every alpha unpredictable function possesses an average."
+    },
+    "dependencies": "The Lean target uses Mathlib real interval integrals, uniform continuity, and filters. The separate disproof file imports the pinned upstream theorem.",
+    "domains": "Functions, times, shifts, window endpoints, thresholds and average limits use real values. The two witness sequences are indexed by natural numbers.",
+    "nonvacuity": "The fixed Trureturing result supplies an alpha unpredictable function which satisfies the hypotheses and has divergent averages under both conventions.",
+    "preparer": "site-publication-b1935cf1819956d36067c824ec89d3afc8f4d840",
+    "reviewer": "site-review-6F3iUyohFtAdZ3THe8DHNpQP9qbWZmUElTjhI50iuW0",
+    "source_sha256": "df9ba5806590d55c771399cc8e7d435c14453d073df868affb2be1332b8bcbb4",
+    "target_digest": "06de7bac6fd359bc8379f8a4e561b0b562a339ed38b6a2b7614f782d9f5947a2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marat Akhmet",
+      "Nurlan Tilessov"
+    ],
+    "locator": "Section Three, Remark One, page seven. Definitions One and Two are on page two.",
+    "path": "README.md",
+    "prior_credit": "Marat Akhmet and Nurlan Tilessov posed the average existence question in the published journal article.",
+    "revision": "b1935cf1819956d36067c824ec89d3afc8f4d840",
+    "sha256": "df9ba5806590d55c771399cc8e7d435c14453d073df868affb2be1332b8bcbb4"
+  },
+  "source_digest": "df9ba5806590d55c771399cc8e7d435c14453d073df868affb2be1332b8bcbb4",
+  "sources": {
+    "README.md": {
+      "sha256": "df9ba5806590d55c771399cc8e7d435c14453d073df868affb2be1332b8bcbb4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter\nopen scoped Topology\n\ndef alphaAveragePoissonReturn (f : ℝ → ℝ) (q : ℕ → ℝ) : Prop :=\n  UniformContinuous f ∧\n  (∃ M : ℝ, ∀ t : ℝ, |f t| ≤ M) ∧\n  StrictMono q ∧ Tendsto q atTop atTop ∧\n  ∀ (a b ε : ℝ), a ≤ b → 0 < ε →\n    ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n      ∀ t : ℝ, t ∈ Set.Icc a b → |f (t + q n) - f t| < ε\n\ndef alphaAverageIsAlphaUnpredictable (f : ℝ → ℝ) : Prop :=\n  ∃ q : ℕ → ℝ, alphaAveragePoissonReturn f q ∧\n    ∃ (s : ℕ → ℝ) (ε₀ δ : ℝ),\n      StrictMono s ∧ Tendsto s atTop atTop ∧ 0 < ε₀ ∧ 0 < δ ∧\n      ∀ n : ℕ, ∀ t : ℝ, t ∈ Set.Icc (s n) (s n + δ) →\n        ε₀ < |f (t + q n) - f t|\n\ndef wishpool_target : Prop :=\n  (∀ f : ℝ → ℝ, alphaAverageIsAlphaUnpredictable f →\n    ∃ m : ℝ, Tendsto\n      (fun T : ℝ => (∫ t in (0 : ℝ)..T, f t) / T) atTop (nhds m)) ∨\n  (∀ f : ℝ → ℝ, alphaAverageIsAlphaUnpredictable f →\n    ∃ m : ℝ, Tendsto\n      (fun T : ℝ => (∫ t in -T..T, f t) / (2 * T)) atTop (nhds m))\n\ndef wishpool_target_prop : Prop := wishpool_target\n",
+    "state": "preparing",
+    "target_digest": "06de7bac6fd359bc8379f8a4e561b0b562a339ed38b6a2b7614f782d9f5947a2"
+  },
+  "target_id": "proposition"
+}

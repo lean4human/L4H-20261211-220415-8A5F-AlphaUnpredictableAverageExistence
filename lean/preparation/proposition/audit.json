@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Uniform continuity applies across the entire real axis, including across the endpoints of any later test window.",
+      "clause": "bounded-uniformly-continuous-real-function",
+      "conclusion": "A function satisfying the alpha unpredictable predicate has both global regularity properties required by Definition One.",
+      "definitions": "Definition One uses uniform continuity and boundedness on the entire real axis. The absolute value bound is the real-valued form of boundedness.",
+      "dependencies": "The standard Mathlib predicate for uniform continuity and the real absolute value express the two conditions of Definition One.",
+      "hypotheses": "Uniform continuity and the existence of a uniform bound are conjuncts of the fixed-return predicate inherited by the alpha unpredictable class.",
+      "nonvacuity": "Global boundedness and uniform continuity are compatible with the fixed upstream example, which satisfies the full alpha unpredictable predicate.",
+      "quantifiers": "The variables for the function and its argument range over the reals. A single real bound works at every real argument.",
+      "scope_and_credit": "These are hypotheses of Akhmet and Tilessov on the tested functions. The smoothness of the later example belongs to the Trureturing construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each sequence may have a finite initial segment below zero. The convergence and separation definitions can be reindexed by dropping finitely many terms.",
+      "clause": "increasing-unbounded-witness-sequences",
+      "conclusion": "The premises reproduce both witness sequences and both positive constants from Definitions One and Two with their specified order and domains.",
+      "definitions": "Strict monotonicity and convergence to positive infinity are expressed by StrictMono and Tendsto to the real at-top filter.",
+      "dependencies": "The sequence conditions use the standard order on the natural numbers and the reals and the Mathlib at-top filters on those domains.",
+      "hypotheses": "Both sequences are strictly increasing and diverge to positive infinity. The separation threshold and the interval width are strictly positive.",
+      "nonvacuity": "The witness class allows real-valued sequences, including the real shifts arising from integer witnesses in the fixed counterexample.",
+      "quantifiers": "There exist a natural-indexed real return sequence, a natural-indexed real divergence sequence and two real constants fixed across all indices.",
+      "scope_and_credit": "The indexing and the real domains preserve the sequence requirements of Akhmet and Tilessov on journal page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal endpoints are allowed and give a singleton test. Closed bounded intervals test all bounded intervals by restriction.",
+      "clause": "uniform-return-on-bounded-intervals",
+      "conclusion": "The translated real function converges uniformly to the base function on each bounded interval with precisely the convergence required by Definition One.",
+      "definitions": "The compact interval epsilon condition is equivalent to uniform convergence on every bounded interval, since each bounded interval lies in a compact interval.",
+      "dependencies": "Real absolute value supplies the distance in the estimate, and Set.Icc gives the closed interval for both endpoints.",
+      "hypotheses": "The return estimate uses the same sequence chosen before the interval endpoints and tolerance, so the witness is uniform in the choice of window.",
+      "nonvacuity": "The eventual requirement is substantive on every interval with points and is attained for the return sequence of the fixed counterexample.",
+      "quantifiers": "For every ordered pair of real endpoints and every positive real tolerance, one threshold index works for all later indices and every point in the window.",
+      "scope_and_credit": "This local return condition comes from Definition One and supplies the recurrence portion of Definition Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The displayed formula includes both endpoints. The following sentence uses a centered interval, which describes the same class after shifting the start and halving the width, since both are existential.",
+      "clause": "same-shift-strict-separation",
+      "conclusion": "Alpha unpredictability requires a joint witness to uniform local return and strict separation with the displayed one-sided window of Definition Two.",
+      "definitions": "The interval is closed with left endpoint the corresponding divergence term and right endpoint that term plus the fixed positive width.",
+      "dependencies": "This predicate binds the return sequence before both conjuncts and uses Set.Icc and the real order for the separation test.",
+      "hypotheses": "The strict inequality uses the absolute difference under the chosen return shift for that index and the fixed positive threshold.",
+      "nonvacuity": "The strictly positive width gives a nonempty interval at every index, and the fixed smooth counterexample meets this condition with the same return shifts.",
+      "quantifiers": "The existential return sequence is shared by both conditions. After the divergence sequence and positive constants are chosen, separation holds for every index and every point of the specified interval.",
+      "scope_and_credit": "The formalization follows the displayed inequality on journal page two. The argument names the interval wording discrepancy so readers can check the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Only eventually positive times matter for the limit, and the totalized Lean quotient at zero has no effect on convergence.",
+      "clause": "one-sided-ordinary-average",
+      "conclusion": "The quotient tends to a real number as the time tends to positive infinity, with Mathlib neighborhoods expressing the real limit.",
+      "definitions": "The ordinary one-sided average integrates the function from zero to a real time and divides by that time.",
+      "dependencies": "The notation uses Mathlib real interval integration together with Tendsto and the neighborhood filter of a real limit.",
+      "hypotheses": "The sole premise of the implication is alpha unpredictability as defined using the two real sequences and the shared return shifts.",
+      "nonvacuity": "Uniform continuity gives integrability on the finite intervals involved, and the fixed refutation shows that their averages can fail to converge.",
+      "quantifiers": "This branch ranges over every real function in the defined class and then asks for a finite real limit that may depend on the function.",
+      "scope_and_credit": "This is the ordinary forward Cesàro reading of the average question attributed to Akhmet and Tilessov in Remark One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The eventual positivity of the time parameter ensures the integral orientation and normalization coincide with the increasing intervals used by this average.",
+      "clause": "symmetric-ordinary-average",
+      "conclusion": "The symmetric quotient tends to a real limit as the time parameter tends to positive infinity.",
+      "definitions": "The symmetric time average integrates from negative time to positive time and divides by twice the positive time.",
+      "dependencies": "The branch uses Mathlib real interval integration, real multiplication and division, and convergence to a real neighborhood filter.",
+      "hypotheses": "The same alpha unpredictable predicate applies on the full real axis, so the integrand is defined on both halves of each interval.",
+      "nonvacuity": "All finite windows are integrable by continuity. The fixed even counterexample has equal forward and centered averages and fails convergence for both.",
+      "quantifiers": "The symmetric branch universally quantifies over the defined function class and permits each function to have its own finite real limit.",
+      "scope_and_credit": "This branch records the second ordinary Cesàro convention for the same average existence question in Remark One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The question leaves the average convention implicit. The two explicitly stated ordinary conventions correspond to increasing positive time.",
+      "clause": "disjunction-of-universal-average-claims",
+      "conclusion": "The target asserts universal existence for at least one convention. The negation rules out universal existence under each convention.",
+      "definitions": "The two clauses are forward and symmetric ordinary Cesàro existence assertions using a single alpha unpredictable function class.",
+      "dependencies": "The frozen target alias unfolds to this disjunction. The proposed disproof uses the registered upstream theorem through matching definitions.",
+      "hypotheses": "The hypotheses of both branches are exactly the two definitions on journal page two. Boundedness of a primitive is a condition of a separate result.",
+      "nonvacuity": "The fixed public theorem uses one alpha unpredictable witness for both failures, so the negative answer applies under each convention.",
+      "quantifiers": "The outer connective joins two complete universal propositions. Each side has its own choice of finite limit inside its universal function quantifier.",
+      "scope_and_credit": "Akhmet and Tilessov posed the question in Remark One. The choice to formalize both ordinary conventions is documented, and the later Lean refutation is credited to Trureturing.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9008e8b1d1729f2d6e77fcc835953f2416f59d592a24489284d8650f11d96e0c",
+  "repository": "lean4human/L4H-20261211-220415-8A5F-AlphaUnpredictableAverageExistence",
+  "reviewer_operation": "site-review-6F3iUyohFtAdZ3THe8DHNpQP9qbWZmUElTjhI50iuW0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The journal article of September 2026 supplies the full question in Remark One on page seven and its function class in Definitions One and Two on page two. The seven anchors cover global regularity, the two sequences, local uniform recurrence, shared-shift separation, both limit formulas and the outer disjunction. The two ordinary conventions are made explicit because the question leaves the word average implicit. The bounded remainder in the surrounding corollary and the separate logistic example concern primitive boundedness. The same-version references credit the journal authors for the original question and point to the pinned Trureturing refutation for both ordinary conventions.",
+  "source_digest": "df9ba5806590d55c771399cc8e7d435c14453d073df868affb2be1332b8bcbb4",
+  "target_id": "proposition"
+}
