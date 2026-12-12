@@ -24,6 +24,30 @@
           "value": "本题考察有界区间上的返回与沿同一返回序列的分离，是否足以保证普通时间平均收敛。"
         }
       },
+      "review": {
+        "boundary_cases": "Closed interval endpoints are included in the separation condition. Singleton windows are allowed for return. The value of the quotient at zero is immaterial to the limit at positive infinity.",
+        "correspondence": {
+          "conclusion": "At least one of the two stated ordinary Cesàro limits is asserted to exist as a finite real number for every function in the defined class.",
+          "correspondence": "The closed-interval epsilon condition expresses uniform return on bounded intervals. The separation window follows the displayed condition in Definition Two.",
+          "definitions": "Definitions One and Two on journal page two give global boundedness and uniform continuity, local uniform return, and strict separation along the same shifts.",
+          "hypotheses": "Both strictly increasing real sequences tend to positive infinity. The fixed threshold and window length are positive and the separation holds at every index.",
+          "reviewer": "site-review-6F3iUyohFtAdZ3THe8DHNpQP9qbWZmUElTjhI50iuW0",
+          "scope": "The registration addresses forward and symmetric ordinary time averages. The open bounded primitive example in Section Two is a separate problem.",
+          "source_statement": "Remark One on journal page seven asks whether every alpha unpredictable function possesses an average."
+        },
+        "dependencies": "The Lean target uses Mathlib real interval integrals, uniform continuity, and filters. The separate disproof file imports the pinned upstream theorem.",
+        "domains": "Functions, times, shifts, window endpoints, thresholds and average limits use real values. The two witness sequences are indexed by natural numbers.",
+        "evidence": {
+          "audit_sha256": "501208492398a30ea8567a7c9e31d600099389e6b689a8d229652f82555a10bc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9008e8b1d1729f2d6e77fcc835953f2416f59d592a24489284d8650f11d96e0c"
+        },
+        "nonvacuity": "The fixed Trureturing result supplies an alpha unpredictable function which satisfies the hypotheses and has divergent averages under both conventions.",
+        "preparer": "site-publication-b1935cf1819956d36067c824ec89d3afc8f4d840",
+        "reviewer": "site-review-6F3iUyohFtAdZ3THe8DHNpQP9qbWZmUElTjhI50iuW0",
+        "source_sha256": "df9ba5806590d55c771399cc8e7d435c14453d073df868affb2be1332b8bcbb4",
+        "target_digest": "06de7bac6fd359bc8379f8a4e561b0b562a339ed38b6a2b7614f782d9f5947a2"
+      },
       "source": {
         "authors": [
           "Marat Akhmet",
@@ -35,7 +59,7 @@
         "revision": "b1935cf1819956d36067c824ec89d3afc8f4d840",
         "sha256": "df9ba5806590d55c771399cc8e7d435c14453d073df868affb2be1332b8bcbb4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "06de7bac6fd359bc8379f8a4e561b0b562a339ed38b6a2b7614f782d9f5947a2"
     }
   }
